@@ -12,10 +12,12 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.forms.models import inlineformset_factory
 from django.http import HttpResponseRedirect
 from django.shortcuts import render, get_object_or_404, redirect
-from django.template import RequestContext
 import sys
 from django.db.models.fields import AutoField, BooleanField
-from django.utils.encoding import smart_text
+try:
+    from django.utils.encoding import smart_str as smart_text
+except ImportError:  # pragma: no cover - older Django fallback
+    from django.utils.encoding import smart_text
 from django.contrib.auth import get_user_model
 User = get_user_model()
 
@@ -504,4 +506,3 @@ def start_import(request):
             Q(permission__user=request.user, permission__codename__startswith="change_")).distinct()
 
     return render(request, 'simple_import/import.html', {'form':form,})
-
