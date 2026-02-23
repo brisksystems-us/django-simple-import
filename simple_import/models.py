@@ -3,7 +3,10 @@ from django.conf import settings
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
-from django.utils.encoding import smart_text
+try:
+    from django.utils.encoding import smart_str as smart_text
+except ImportError:  # pragma: no cover - older Django fallback
+    from django.utils.encoding import smart_text
 from .utils import get_all_field_names
 import csv
 import datetime

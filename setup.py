@@ -21,7 +21,7 @@ setup(
         'Intended Audience :: System Administrators',
         "License :: OSI Approved :: BSD License",
     ],
-    install_requires=['django'],
+    install_requires=['django>=2.2'],
     extras_require = {
         'xlsx': ["openpyxl"],
         'ods': ["odfpy"],

@@ -11,6 +11,12 @@ Project is now stable and in maintenance only mode. If you'd like to add feature
 
 # Changelog
 
+## Unreleased
+
+- Add Django 4/5 compatibility updates:
+  - use `re_path` instead of deprecated `django.conf.urls.url`
+  - replace `smart_text` with `smart_str` fallback imports
+
 ## 2.1
 
 - Add support for Django 2.2 and 3.0
@@ -43,7 +49,7 @@ atomic transactions. Please report any issues. I test against mysql innodb, post
 1. `pip install django-simple-import[ods,xls,xlsx]` for full install or specify which formats you need to support. CSV is supported out of box.
 2. Add 'simple_import' to INSTALLED APPS
 3. Add simple_import to urls.py like
-`url(r'^simple_import/', include('simple_import.urls')),`
+`re_path(r'^simple_import/', include('simple_import.urls')),`
 4. migrate
 
 ## Optional Settings
